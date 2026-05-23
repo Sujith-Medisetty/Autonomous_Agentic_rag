@@ -1,0 +1,29 @@
+{
+  "_comment": "Agent configuration. Copy to .agent.json in your project root.",
+
+  "model": "claude-opus-4-6",
+  "provider": "anthropic",
+  "permission_mode": "workspace-write",
+  "thinking": false,
+  "thinking_budget": 10000,
+  "max_iterations": 50,
+
+  "sandbox": {
+    "enabled": true,
+    "network_isolated": false
+  },
+
+  "hooks": {
+    "pre_tool_use": null,
+    "post_tool_use": null,
+    "post_tool_failure": null
+  },
+
+  "mcp_servers": {
+    "fetch": {
+      "_comment": "Fetches URLs and converts HTML to clean markdown. Free, no API key needed. Requires: npm/npx installed.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"]
+    }
+  }
+}
